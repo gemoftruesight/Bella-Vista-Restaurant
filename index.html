@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bella Vista Restaurant responsive booking and online menu prototype.">
+  <title>Bella Vista Restaurant</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="home">
+    <div class="header-inner container">
+      <a class="brand" href="#home" aria-label="Bella Vista Restaurant home">
+        <img src="assets/logo.png" width="52" height="52" alt="Bella Vista Restaurant BV logo">
+        <span><strong>Bella Vista</strong><small>Restaurant</small></span>
+      </a>
+
+      <button class="mobile-menu-button" type="button" aria-controls="main-navigation" aria-expanded="false">
+        <span aria-hidden="true">☰</span><small>Menu</small>
+      </button>
+
+      <nav id="main-navigation" class="main-navigation" aria-label="Primary navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#booking">Book a Table</a>
+        <a href="#story">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions" aria-label="Accessibility and booking controls">
+        <button type="button" class="primary compact" data-scroll-to="booking" aria-label="Book a table">
+          <span aria-hidden="true">▣</span> Book a Table
+        </button>
+        <div class="text-controls" aria-label="Text size controls">
+          <button type="button" data-font="decrease" aria-label="Decrease text size">A−</button>
+          <button type="button" data-font="reset" aria-label="Reset text size">A</button>
+          <button type="button" data-font="increase" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-button" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-background" src="assets/hero.png" alt="Warm and elegant Bella Vista restaurant dining room">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="eyebrow">Authentic dining in Sydney</p>
+        <h1 id="hero-title">Welcome to<br>Bella Vista</h1>
+        <p>Experience authentic flavours in a warm, elegant atmosphere.</p>
+        <button class="primary hero-button" type="button" data-scroll-to="booking">
+          Book a Table <span aria-hidden="true">▣</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Restaurant features">
+      <div class="container feature-grid">
+        <article><span aria-hidden="true">♨</span><div><h2>Fresh Ingredients</h2><p>Quality locally sourced ingredients.</p></div></article>
+        <article><span aria-hidden="true">♟</span><div><h2>Expert Chefs</h2><p>Passionate chefs perfecting every dish.</p></div></article>
+        <article><span aria-hidden="true">♙</span><div><h2>Warm Ambience</h2><p>A welcoming place for every occasion.</p></div></article>
+        <article><span aria-hidden="true">♡</span><div><h2>Great Service</h2><p>We make every visit feel special.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">Discover our dishes</p>
+            <h2 id="menu-heading">Explore Our Menu</h2>
+          </div>
+          <button class="secondary favourites-filter" type="button" aria-pressed="false">
+            <span aria-hidden="true">♡</span> Show favourites
+          </button>
+        </div>
+
+        <div class="menu-controls" aria-label="Menu filters">
+          <label class="search-field">
+            <span class="sr-only">Search menu</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="menu-search" type="search" placeholder="Search for dishes…" autocomplete="off">
+          </label>
+          <div class="category-buttons" role="group" aria-label="Filter by category">
+            <button type="button" class="active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" data-category="starters" aria-pressed="false">Starters</button>
+            <button type="button" data-category="main" aria-pressed="false">Main Course</button>
+            <button type="button" data-category="desserts" aria-pressed="false">Desserts</button>
+            <button type="button" data-category="drinks" aria-pressed="false">Drinks</button>
+          </div>
+          <label class="mobile-category">
+            <span class="sr-only">Select menu category</span>
+            <select id="category-select">
+              <option value="all">All Categories</option>
+              <option value="starters">Starters</option>
+              <option value="main">Main Course</option>
+              <option value="desserts">Desserts</option>
+              <option value="drinks">Drinks</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+        <p id="no-menu-results" class="empty-state" hidden>No dishes match your search. Try another word or category.</p>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story" aria-labelledby="story-heading">
+      <div class="container story-grid">
+        <div class="video-card">
+          <video id="story-video" controls preload="metadata" poster="assets/story.png">
+            <source src="assets/promo.mp4" type="video/mp4">
+            <track kind="captions" src="assets/promo.vtt" srclang="en" label="English" default>
+            Your browser does not support HTML video. The promotional video explains Bella Vista's fresh ingredients, chefs and online booking service.
+          </video>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">Our Story</p>
+          <h2 id="story-heading">Food made with care</h2>
+          <p>Watch our short video to learn about Bella Vista, our chefs and the passion behind our food.</p>
+          <button class="primary" type="button" id="play-video-button">Play Video</button>
+          <p class="caption-note"><span aria-hidden="true">CC</span> Captions are available.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-heading centered">
+          <p class="eyebrow">Reserve your table</p>
+          <h2 id="booking-heading">Book a Table</h2>
+          <p>Complete the form below. Required fields are marked with an asterisk.</p>
+        </div>
+
+        <form id="booking-form" class="booking-form" novalidate>
+          <div class="form-field">
+            <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+            <input id="full-name" name="fullName" type="text" autocomplete="name" required minlength="2" placeholder="Enter your name" aria-describedby="full-name-error">
+            <p class="field-error" id="full-name-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="Enter your email" aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone <span aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" placeholder="Enter your phone" aria-describedby="phone-error">
+            <p class="field-error" id="phone-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-date">Date <span aria-hidden="true">*</span></label>
+            <input id="booking-date" name="date" type="date" required aria-describedby="booking-date-error">
+            <p class="field-error" id="booking-date-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="booking-time">Time <span aria-hidden="true">*</span></label>
+            <select id="booking-time" name="time" required aria-describedby="booking-time-error">
+              <option value="">Select time</option>
+              <option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option>
+              <option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option>
+            </select>
+            <p class="field-error" id="booking-time-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="guests">Guests <span aria-hidden="true">*</span></label>
+            <select id="guests" name="guests" required aria-describedby="guests-error">
+              <option value="">Select guests</option>
+              <option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option>
+              <option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option>
+              <option value="7">7 guests</option><option value="8">8 guests</option>
+            </select>
+            <p class="field-error" id="guests-error"></p>
+          </div>
+          <div class="form-field full-width">
+            <label for="special-requests">Special requests <span class="optional">(optional)</span></label>
+            <textarea id="special-requests" name="requests" rows="3" maxlength="300" placeholder="Dietary requirements, high chair, accessibility needs…"></textarea>
+            <p class="character-count"><span id="request-count">0</span>/300</p>
+          </div>
+          <div class="form-actions full-width">
+            <button class="secondary" type="reset">Clear Form</button>
+            <button class="primary" type="submit">Confirm Booking</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-heading centered">
+          <p class="eyebrow">Need help?</p>
+          <h2 id="contact-heading">Help & Contact</h2>
+        </div>
+        <div class="contact-grid">
+          <details>
+            <summary><span aria-hidden="true">?</span> FAQs</summary>
+            <div><p><strong>Can I change a booking?</strong><br>Yes. Use the View Booking button after confirmation, then choose Edit Booking.</p><p><strong>Do you cater for dietary needs?</strong><br>Add requirements in the special requests field or call us.</p></div>
+          </details>
+          <details>
+            <summary><span aria-hidden="true">☎</span> Call Us</summary>
+            <div><p><a href="tel:+61291234567">(02) 9123 4567</a></p><p>Monday–Sunday, 10:00 am–10:00 pm</p></div>
+          </details>
+          <details>
+            <summary><span aria-hidden="true">⌖</span> Visit Us</summary>
+            <div><p>123 Bella Vista Drive<br>Sydney NSW 2000</p></div>
+          </details>
+          <details>
+            <summary><span aria-hidden="true">✉</span> Email Us</summary>
+            <div><p><a href="mailto:info@bellavista.example">info@bellavista.example</a></p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="social-links" aria-label="Social media links">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="X social media">𝕏</a>
+      </div>
+      <p>© <span id="current-year"></span> Bella Vista Restaurant. All rights reserved.</p>
+      <div class="legal-links"><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog" class="booking-dialog" aria-labelledby="confirmation-title">
+    <form method="dialog" class="dialog-close-row"><button aria-label="Close confirmation">×</button></form>
+    <div class="confirmation-icon" aria-hidden="true">✓</div>
+    <p class="eyebrow">Booking confirmed</p>
+    <h2 id="confirmation-title">Thank you, <span id="confirmation-name">Guest</span>!</h2>
+    <p>Your table is booked. We look forward to serving you.</p>
+    <dl class="booking-summary">
+      <div><dt>Date</dt><dd id="confirmation-date"></dd></div>
+      <div><dt>Time</dt><dd id="confirmation-time"></dd></div>
+      <div><dt>Guests</dt><dd id="confirmation-guests"></dd></div>
+      <div><dt>Email</dt><dd id="confirmation-email"></dd></div>
+      <div><dt>Reference</dt><dd id="confirmation-reference"></dd></div>
+    </dl>
+    <div class="dialog-actions">
+      <button class="primary" type="button" id="view-booking-button">View Booking</button>
+      <button class="secondary" type="button" id="edit-booking-button">Edit Booking</button>
+      <button class="danger" type="button" id="cancel-booking-button">Cancel Booking</button>
+    </div>
+    <button class="text-button" type="button" id="back-home-button">← Back to Home</button>
+  </dialog>
+
+  <dialog id="saved-booking-dialog" class="booking-dialog" aria-labelledby="saved-booking-title">
+    <form method="dialog" class="dialog-close-row"><button aria-label="Close booking details">×</button></form>
+    <p class="eyebrow">Your reservation</p>
+    <h2 id="saved-booking-title">Booking details</h2>
+    <dl class="booking-summary" id="saved-booking-summary"></dl>
+    <div class="dialog-actions">
+      <button class="primary" type="button" id="saved-edit-button">Edit Booking</button>
+      <button class="danger" type="button" id="saved-cancel-button">Cancel Booking</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
